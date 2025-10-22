@@ -2,6 +2,7 @@ import { db } from "#db";
 import { Command } from "commander";
 
 const program = new Command();
+const collection = db.collection("products");
 program
   .name("ecommerce-cli")
   .description("Simple product CRUD CLI")
@@ -20,6 +21,12 @@ program
       stockStr,
       priceStr,
     });
+    const insertProd = await collection.insertOne({
+      name: name,
+      stock: stockStr,
+      price: priceStr,
+    });
+    console.log("insertProd: ", insertProd);
   });
 
 // READ
